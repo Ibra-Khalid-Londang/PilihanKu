@@ -1,59 +1,78 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+﻿# PilihanKu
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+PilihanKu adalah aplikasi web untuk mengelola tautan afiliasi dan membagikannya melalui satu katalog. Pengunjung dapat mencari produk, memilih kategori, lalu membuka penawaran di marketplace. Bagi afiliator, setiap klik menjadi bahan untuk menentukan produk mana yang layak dipromosikan berikutnya.
 
-## About Laravel
+![Katalog PilihanKu dengan foto produk, pencarian, dan filter kategori](portofolio/01-katalog.png)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Katalog publik.** Pengunjung dapat mencari produk berdasarkan nama atau kata kunci, memfilter kategori, dan membuka tautan marketplace tanpa login.
+- **Manajemen katalog.** Afiliator dapat menambah, mengedit, dan menghapus produk serta kategori. Foto dan tautan afiliasi dimasukkan secara manual.
+- **Analitik klik.** Dashboard menampilkan tren tujuh hari terakhir serta produk dan kategori dengan klik terbanyak pada bulan berjalan. Metrik ini mengukur kunjungan ke tautan produk.
+- **Pengingat peninjauan.** Produk yang terakhir diperbarui lebih dari tujuh hari lalu masuk daftar pemeriksaan. Klik pengunjung tidak mengubah tanggal pembaruan produk.
+- **Laporan PDF.** Afiliator dapat mengunduh ringkasan katalog, peringkat produk bulanan, dan rincian klik per produk.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Pratinjau dashboard
 
-## Learning Laravel
+![Dashboard afiliator dengan tren klik, peringkat produk, kontribusi kategori, dan daftar tautan yang perlu ditinjau](portofolio/02-dashboard.png)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Screenshot berasal dari katalog lokal berisi **51 produk dalam 6 kategori**. Instalasi baru dimulai dengan katalog kosong. [Lihat screenshot manajemen produk, laporan, dan tampilan mobile](portofolio/).
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Teknologi
 
-## Laravel Sponsors
+| Bagian | Teknologi |
+| --- | --- |
+| Backend | PHP, Laravel 12, Eloquent ORM |
+| Antarmuka | Blade, HTML, CSS, Tailwind CSS 3, JavaScript, Alpine.js |
+| Database | MySQL pada demo lokal, SQLite untuk instalasi cepat dan pengujian |
+| Grafik dan laporan | SVG untuk tren klik, Dompdf untuk ekspor PDF |
+| Pengembangan | Composer, npm, Vite 7, Laragon pada Windows |
+| Pengujian otomatis | PHPUnit |
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Menjalankan proyek
 
-### Premium Partners
+### Instalasi pertama dari GitHub
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Panduan ini menggunakan **PowerShell**, PHP **8.3 atau 8.4** dengan ekstensi PDO SQLite, Composer 2, serta Node.js **22.12 atau lebih baru** dengan npm. SQLite mengikuti konfigurasi bawaan `.env.example`.
 
-## Contributing
+1. Clone repositori dan masuk ke folder proyek.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+   ```powershell
+   git clone https://github.com/Ibra-Khalid-Londang/PilihanKu.git
+   cd PilihanKu
+   ```
 
-## Code of Conduct
+2. Siapkan konfigurasi dan dependensi pada folder hasil clone.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+   ```powershell
+   Copy-Item .env.example .env
+   composer install
+   npm ci
+   php artisan key:generate
+   ```
 
-## Security Vulnerabilities
+3. Siapkan database, akses foto produk, dan aset tampilan.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+   ```powershell
+   if (!(Test-Path database/database.sqlite)) { New-Item database/database.sqlite -ItemType File }
+   php artisan migrate
+   php artisan storage:link
+   npm run build
+   php artisan serve
+   ```
 
-## License
+4. Buka [katalog lokal](http://127.0.0.1:8000). Untuk mengisi katalog baru, [buat akun lokal](http://127.0.0.1:8000/register), tambahkan kategori, lalu tambahkan produk beserta foto dan tautannya.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Menjalankan kembali proyek yang sudah ada
+
+Untuk proyek yang sudah memiliki `.env`, database, dan aset hasil build, buka terminal di folder proyek dan jalankan `php artisan serve`. Jika memakai MySQL di Laragon, nyalakan layanan MySQL terlebih dahulu. Untuk mengedit tampilan dengan pembaruan otomatis, jalankan `npm run dev` pada terminal kedua dan tetap buka aplikasi melalui alamat Laravel.
+
+## Pengujian
+
+Dari folder proyek, jalankan:
+
+```shell
+php vendor/bin/phpunit
+```
+
+Konfigurasi pengujian memakai SQLite dalam memori. Skenario yang dicakup meliputi autentikasi, profil, pengelolaan produk dan kategori, serta pencatatan klik tanpa mengubah umur tautan.
