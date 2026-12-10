@@ -1,0 +1,1 @@
+<span class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M7 22 20 7l8 1-13 15z" fill="currentColor"/><path d="m12 28 9-11 8 1-9 11z" fill="currentColor" opacity=".72"/></svg></span>PilihanKu</span>
