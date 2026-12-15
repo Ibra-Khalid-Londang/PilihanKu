@@ -1,6 +1,16 @@
-﻿# PilihanKu
+# PilihanKu
 
 PilihanKu adalah aplikasi web untuk mengelola tautan afiliasi dan membagikannya melalui satu katalog. Pengunjung dapat mencari produk, memilih kategori, lalu membuka penawaran di marketplace. Bagi afiliator, setiap klik menjadi bahan untuk menentukan produk mana yang layak dipromosikan berikutnya.
+
+[**Coba PilihanKu langsung**](https://pilihanku-ibra-demo.vercel.app/) · [Dashboard afiliator](https://pilihanku-ibra-demo.vercel.app/dashboard)
+
+## Coba tanpa instalasi
+
+1. Buka katalog dan cari [jeans](https://pilihanku-ibra-demo.vercel.app/?search=jeans) atau pilih kategori.
+2. Klik kartu produk. Demo mencatat klik dan membuka laporan simulasi tanpa mengarahkan kamu ke marketplace.
+3. Buka dashboard untuk melihat tren klik dan produk terpopuler.
+
+Demo publik memakai 24 produk dalam 6 kategori dan riwayat klik simulasi. Akses dashboard tidak memerlukan login. Perubahan bersifat sementara dan dapat hilang saat server berganti. Gunakan instalasi lokal untuk mengunggah foto, mengedit produk, dan mencoba tautan afiliasi sendiri.
 
 ![Katalog PilihanKu dengan foto produk, pencarian, dan filter kategori](portofolio/01-katalog.png)
 
